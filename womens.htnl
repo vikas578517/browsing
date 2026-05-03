@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeHer — Women's Safety Resource Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #c0415a;
+      --blush:   #f7e8ec;
+      --cream:   #fdf7f0;
+      --charcoal:#1e1a1b;
+      --muted:   #6b5e62;
+      --white:   #ffffff;
+      --accent:  #e8a0b0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 5vw;
+      background: rgba(253,247,240,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--accent);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--rose);
+    }
+    .logo span { font-style: italic; font-weight: 400; }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      color: var(--muted); transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--rose); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 10rem 5vw 6rem;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 40%, #f5c6d0 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, #fce4bb 0%, transparent 60%),
+        var(--cream);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '♀';
+      position: absolute; right: 4vw; top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(14rem, 28vw, 26rem);
+      color: var(--rose); opacity: 0.06;
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(-50%); }
+      50%      { transform: translateY(-53%); }
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--rose);
+      border: 1px solid var(--rose); border-radius: 50px;
+      padding: 0.35rem 1rem; margin-bottom: 1.8rem;
+      animation: fadeUp 0.7s ease both;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: 1.08; font-weight: 700;
+      color: var(--charcoal); max-width: 14ch;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    h1 em { font-style: italic; color: var(--rose); }
+    .hero-sub {
+      margin-top: 1.4rem; max-width: 50ch;
+      font-size: 1.05rem; line-height: 1.75;
+      color: var(--muted); font-weight: 300;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-btns {
+      display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--rose); color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-size: 0.95rem; font-weight: 500;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 18px rgba(192,65,90,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(192,65,90,0.4); }
+    .btn-outline {
+      border: 1.5px solid var(--rose); color: var(--rose);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-size: 0.95rem; font-weight: 500;
+      text-decoration: none; transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--rose); color: var(--white); }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(24px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .sos-banner {
+      background: var(--rose); color: var(--white);
+      text-align: center; padding: 1rem 5vw;
+      font-size: 0.95rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .sos-banner a {
+      color: var(--white); font-weight: 700;
+      border: 1.5px solid rgba(255,255,255,0.6);
+      padding: 0.3rem 1rem; border-radius: 50px;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .sos-banner a:hover { background: rgba(255,255,255,0.2); }
+
+    section { padding: 6rem 5vw; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rose); font-weight: 500; margin-bottom: 0.8rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: var(--charcoal); max-width: 22ch; line-height: 1.15;
+    }
+    h2 em { font-style: italic; color: var(--rose); }
+    .section-intro {
+      margin-top: 1rem; font-size: 1rem; line-height: 1.8;
+      color: var(--muted); max-width: 55ch; font-weight: 300;
+    }
+
+    #tips { background: var(--white); }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .tip-card {
+      background: var(--cream); border-radius: 20px;
+      padding: 2rem 1.8rem; border: 1px solid var(--accent);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .tip-card::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--rose); transform: scaleX(0);
+      transform-origin: left; transition: transform 0.3s;
+    }
+    .tip-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(192,65,90,0.12); }
+    .tip-card:hover::after { transform: scaleX(1); }
+    .tip-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+    .tip-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem;
+    }
+    .tip-card p { font-size: 0.9rem; line-height: 1.7; color: var(--muted); }
+
+    #emergency {
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 50%, #fce4bb 0%, transparent 70%),
+        var(--cream);
+    }
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem; margin-top: 3rem;
+    }
+    .number-card {
+      background: var(--white); border-radius: 16px;
+      padding: 1.6rem 1.4rem; border: 1px solid var(--accent);
+      text-align: center; transition: transform 0.2s;
+    }
+    .number-card:hover { transform: translateY(-3px); }
+    .number-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--rose); display: block;
+    }
+    .number-card .label {
+      font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem;
+      font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .number-card .desc { font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.5; }
+
+    #defence { background: var(--white); }
+    .defence-list { list-style: none; margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; max-width: 680px; }
+    .defence-list li {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      background: var(--blush); border-radius: 14px; padding: 1.4rem 1.6rem;
+      border-left: 4px solid var(--rose);
+    }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--rose);
+      line-height: 1; flex-shrink: 0; width: 2rem; text-align: center;
+    }
+    .step-text strong { display: block; font-size: 0.95rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.3rem; }
+    .step-text span { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+
+    #apps {
+      background:
+        radial-gradient(ellipse 60% 50% at 85% 30%, #f5c6d0 0%, transparent 60%),
+        var(--cream);
+    }
+    .apps-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.4rem; margin-top: 3rem;
+    }
+    .app-card {
+      background: var(--white); border-radius: 18px;
+      padding: 1.8rem 1.6rem; border: 1px solid var(--accent);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .app-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(192,65,90,0.1); }
+    .app-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+    .app-card h3 { font-size: 1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.4rem; }
+    .app-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+    .tag {
+      display: inline-block; font-size: 0.7rem; padding: 0.2rem 0.7rem;
+      border-radius: 50px; background: var(--blush); color: var(--rose);
+      font-weight: 500; margin-top: 0.8rem;
+    }
+
+    #resources { background: var(--white); }
+    .resources-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; max-width: 700px; }
+    .resource-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 1.6rem; border-radius: 14px;
+      border: 1px solid var(--accent); background: var(--cream);
+      transition: border-color 0.2s;
+    }
+    .resource-item:hover { border-color: var(--rose); }
+    .resource-item .r-info strong { display: block; font-size: 0.95rem; color: var(--charcoal); }
+    .resource-item .r-info span { font-size: 0.83rem; color: var(--muted); }
+    .resource-item a {
+      font-size: 0.82rem; font-weight: 500; color: var(--rose);
+      text-decoration: none; border: 1px solid var(--rose);
+      padding: 0.35rem 1rem; border-radius: 50px; flex-shrink: 0;
+      transition: background 0.2s, color 0.2s;
+    }
+    .resource-item a:hover { background: var(--rose); color: var(--white); }
+
+    footer {
+      background: var(--charcoal); color: var(--accent);
+      padding: 3rem 5vw; text-align: center;
+    }
+    .foot-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 700; color: var(--white); margin-bottom: 0.8rem;
+    }
+    footer p { font-size: 0.85rem; line-height: 1.7; color: var(--accent); max-width: 50ch; margin: 0 auto 0.5rem; }
+    .foot-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .foot-links a { color: var(--accent); text-decoration: none; font-size: 0.85rem; }
+    .foot-links a:hover { color: var(--white); }
+
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      .hero { padding: 8rem 6vw 5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Safe<span>Her</span></div>
+  <ul>
+    <li><a href="#tips">Safety Tips</a></li>
+    <li><a href="#emergency">Emergency</a></li>
+    <li><a href="#defence">Self-Defence</a></li>
+    <li><a href="#apps">Apps</a></li>
+    <li><a href="#resources">Resources</a></li>
+  </ul>
+</nav>
+
+<div class="sos-banner" style="margin-top:64px;">
+  🚨 In immediate danger? Call emergency services right away.
+  <a href="tel:112">Call 112</a>
+  <a href="tel:911">Call 911</a>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-tag">Women's Safety Resource Hub</div>
+  <h1>You Deserve to Feel <em>Safe</em> — Always.</h1>
+  <p class="hero-sub">SafeHer is your trusted companion for safety tips, emergency contacts, self-defence guides, and empowering resources — all in one place.</p>
+  <div class="hero-btns">
+    <a href="#tips" class="btn-primary">Explore Safety Tips</a>
+    <a href="#emergency" class="btn-outline">Emergency Numbers</a>
+  </div>
+</section>
+
+<section id="tips">
+  <p class="section-label">Stay Prepared</p>
+  <h2>Everyday <em>Safety Tips</em></h2>
+  <p class="section-intro">Simple, practical habits that can make a significant difference to your personal safety.</p>
+  <div class="tips-grid">
+    <div class="tip-card"><span class="tip-icon">📍</span><h3>Share Your Location</h3><p>Always share your live location with a trusted friend or family member when traveling alone, especially at night.</p></div>
+    <div class="tip-card"><span class="tip-icon">🔦</span><h3>Stay in Well-Lit Areas</h3><p>Avoid poorly lit streets and alleys. Stick to busy, well-lit routes and be aware of your surroundings at all times.</p></div>
+    <div class="tip-card"><span class="tip-icon">🔋</span><h3>Keep Your Phone Charged</h3><p>Carry a power bank so your phone is always charged. A dead phone means no access to help when you need it most.</p></div>
+    <div class="tip-card"><span class="tip-icon">🚗</span><h3>Verify Ride-Shares</h3><p>Always check the driver's name, photo, and license plate before getting in. Share trip details with someone you trust.</p></div>
+    <div class="tip-card"><span class="tip-icon">🤝</span><h3>Trust Your Instincts</h3><p>If something feels off, it probably is. Remove yourself from uncomfortable situations without hesitation or guilt.</p></div>
+    <div class="tip-card"><span class="tip-icon">🔑</span><h3>Keys Ready in Advance</h3><p>Have your keys ready before reaching your door. Avoid fumbling in your bag in isolated areas.</p></div>
+    <div class="tip-card"><span class="tip-icon">🎧</span><h3>Stay Alert in Public</h3><p>Avoid wearing both earbuds in busy or unfamiliar areas. Stay aware of who and what is around you.</p></div>
+    <div class="tip-card"><span class="tip-icon">👥</span><h3>Use the Buddy System</h3><p>Wherever possible, travel with a friend or in groups. There is always safety in numbers, especially late at night.</p></div>
+  </div>
+</section>
+
+<section id="emergency">
+  <p class="section-label">Help is One Call Away</p>
+  <h2><em>Emergency</em> Contacts</h2>
+  <p class="section-intro">Save these numbers in your phone right now. Quick access in a crisis can save your life.</p>
+  <div class="numbers-grid">
+    <div class="number-card"><span class="num">112</span><div class="label">International SOS</div><div class="desc">Works in most countries across Europe & globally.</div></div>
+    <div class="number-card"><span class="num">911</span><div class="label">USA / Canada</div><div class="desc">Police, fire, and medical emergency services.</div></div>
+    <div class="number-card"><span class="num">999</span><div class="label">United Kingdom</div><div class="desc">Police, ambulance, and fire services in the UK.</div></div>
+    <div class="number-card"><span class="num">1090</span><div class="label">Women Helpline India</div><div class="desc">National helpline for women in distress across India.</div></div>
+    <div class="number-card"><span class="num">100</span><div class="label">Police (India)</div><div class="desc">Direct line to the police in India. Available 24/7.</div></div>
+    <div class="number-card"><span class="num">1800RESPECT</span><div class="label">Australia</div><div class="desc">1800 737 732 — Domestic & family violence counselling.</div></div>
+  </div>
+</section>
+
+<section id="defence">
+  <p class="section-label">Empower Yourself</p>
+  <h2>Basic <em>Self-Defence</em> Moves</h2>
+  <p class="section-intro">Knowing a few basic techniques can give you the confidence and ability to escape a dangerous situation.</p>
+  <ul class="defence-list">
+    <li><span class="step-num">1</span><div class="step-text"><strong>Use Your Voice — Loudly</strong><span>Shout "STOP!" or "FIRE!" firmly. Drawing attention deters many attackers and alerts bystanders.</span></div></li>
+    <li><span class="step-num">2</span><div class="step-text"><strong>Wrist Grab Escape</strong><span>Rotate your arm toward the attacker's thumb and pull sharply away in one quick motion.</span></div></li>
+    <li><span class="step-num">3</span><div class="step-text"><strong>Palm Strike to the Nose</strong><span>Drive the heel of your palm upward into the attacker's nose. This creates time for you to run.</span></div></li>
+    <li><span class="step-num">4</span><div class="step-text"><strong>Knee to the Groin</strong><span>A powerful knee strike is effective against larger attackers. Use this to break free and run.</span></div></li>
+    <li><span class="step-num">5</span><div class="step-text"><strong>Stomp & Run</strong><span>Stomp hard on the attacker's foot, elbow them in the ribs, then immediately run to safety.</span></div></li>
+    <li><span class="step-num">6</span><div class="step-text"><strong>Take a Class</strong><span>Enroll in Krav Maga, Jiu-Jitsu, or a women's self-defence class for hands-on training.</span></div></li>
+  </ul>
+</section>
+
+<section id="apps">
+  <p class="section-label">Tech for Your Safety</p>
+  <h2>Safety <em>Apps</em> to Know</h2>
+  <p class="section-intro">These apps can alert loved ones, share your location, or call for help with a single tap.</p>
+  <div class="apps-grid">
+    <div class="app-card"><span class="app-icon">🔴</span><h3>bSafe</h3><p>Share your location, trigger an alarm, and start video streaming to trusted contacts with one tap.</p><span class="tag">iOS & Android</span></div>
+    <div class="app-card"><span class="app-icon">📡</span><h3>Life360</h3><p>Real-time family location sharing with crash detection and emergency alerts.</p><span class="tag">iOS & Android</span></div>
+    <div class="app-card"><span class="app-icon">🆘</span><h3>Noonlight</h3><p>Hold the button when unsafe. Release it without your PIN and emergency services are dispatched automatically.</p><span class="tag">iOS & Android</span></div>
+    <div class="app-card"><span class="app-icon">📲</span><h3>Google Personal Safety</h3><p>Set up emergency SOS, share live location, and enable crash detection on Android.</p><span class="tag">Android</span></div>
+    <div class="app-card"><span class="app-icon">🍎</span><h3>iPhone Emergency SOS</h3><p>Hold side button + volume to call emergency services and notify emergency contacts automatically.</p><span class="tag">iOS</span></div>
+    <div class="app-card"><span class="app-icon">🌐</span><h3>Shake2Safety</h3><p>Shake your phone to instantly send an SOS message with your GPS location to trusted contacts.</p><span class="tag">iOS & Android</span></div>
+  </div>
+</section>
+
+<section id="resources">
+  <p class="section-label">Further Support</p>
+  <h2>Helpful <em>Resources</em></h2>
+  <p class="section-intro">You are not alone. These organisations offer confidential support, legal aid, and counselling.</p>
+  <div class="resources-list">
+    <div class="resource-item"><div class="r-info"><strong>National Domestic Violence Hotline (USA)</strong><span>24/7 confidential support — Call 1-800-799-7233</span></div><a href="https://www.thehotline.org" target="_blank">Visit →</a></div>
+    <div class="resource-item"><div class="r-info"><strong>Refuge (UK)</strong><span>National domestic abuse helpline — 0808 2000 247</span></div><a href="https://www.refuge.org.uk" target="_blank">Visit →</a></div>
+    <div class="resource-item"><div class="r-info"><strong>UN Women</strong><span>Global resources on gender-based violence prevention</span></div><a href="https://www.unwomen.org" target="_blank">Visit →</a></div>
+    <div class="resource-item"><div class="r-info"><strong>RAINN (USA)</strong><span>Sexual violence support — 1-800-656-4673</span></div><a href="https://www.rainn.org" target="_blank">Visit →</a></div>
+    <div class="resource-item"><div class="r-info"><strong>1800RESPECT (Australia)</strong><span>Domestic & sexual violence support — 1800 737 732</span></div><a href="https://www.1800respect.org.au" target="_blank">Visit →</a></div>
+    <div class="resource-item"><div class="r-info"><strong>iCall (India)</strong><span>Free psychosocial helpline — 9152987821</span></div><a href="https://icallhelpline.org" target
